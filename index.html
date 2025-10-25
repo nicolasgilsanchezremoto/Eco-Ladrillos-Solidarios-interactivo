@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Eco-Ladrillos Solidarios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+            transition: all 0.3s ease;
+            cursor: default; 
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer; 
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .kpi-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        .kpi-label {
+            font-size: 1rem;
+            color: #4B5563;
+        }
+        .toggle-icon {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            color: #004AAD; 
+        }
+        .toggle-icon.rotated {
+            transform: rotate(45deg); 
+        }
+        .toggled-info-content {
+            border-top: 1px solid #E5E7EB;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            text-align: left;
+        }
+        
+        .challenge-tab.active {
+            background-color: #004AAD;
+            color: white;
+        }
+        .challenge-tab:not(.active) {
+            background-color: transparent;
+            color: #004AAD;
+            border-color: #004AAD;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    
+    
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#004AAD] to-[#009FFD]">
+                Eco-Ladrillos Solidarios
+            </h1>
+            <p class="text-xl md:text-2xl font-light text-gray-700 mt-2">
+                Construyendo Futuro, Reciclando Presente.
+            </p>
+        </header>
+
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#242F40] mb-8">El Doble Impacto de Nuestro Proyecto</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="kpi-card" data-toggle="impacto-innovador">
+                    <div class="kpi-number text-[#004AAD] flex justify-center items-center">
+                        ♻️
+                        <span class="ml-2 text-3xl font-light toggle-icon">+</span>
+                    </div>
+                    <h3 class="text-xl font-bold my-2">Producto Innovador</h3>
+                    <p class="text-gray-600">Ladrillos modulares tipo "Lego" fabricados con plástico 100% reciclado. Ligeros, aislantes y de fácil ensamblaje.</p>
+                    <div id="impacto-innovador" class="toggled-info-content hidden">
+                        <p class="text-sm font-semibold text-[#004AAD] mb-1">Detalles Técnicos:</p>
+                        <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                            <li>Reducción del 40% en tiempos de construcción vs. métodos tradicionales.</li>
+                            <li>Aislamiento térmico superior (valor R-12).</li>
+                            <li>Usa hasta 5kg de plástico por m² de pared construida.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="kpi-card" data-toggle="impacto-social">
+                    <div class="kpi-number text-[#004AAD] flex justify-center items-center">
+                        🏠
+                        <span class="ml-2 text-3xl font-light toggle-icon">+</span>
+                    </div>
+                    <h3 class="text-xl font-bold my-2">Impacto Social</h3>
+                    <p class="text-gray-600">El 50% de la producción se destina a construir viviendas dignas para familias vulnerables de la región.</p>
+                    <div id="impacto-social" class="toggled-info-content hidden">
+                        <p class="text-sm font-semibold text-[#004AAD] mb-1">Criterio de Impacto:</p>
+                        <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                            <li>Enfoque en desplazados y comunidades afectadas por desastres naturales.</li>
+                            <li>Viviendas modulares de 36m² financiadas.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="kpi-card" data-toggle="impacto-laboral">
+                    <div class="kpi-number text-[#004AAD] flex justify-center items-center">
+                        👥
+                        <span class="ml-2 text-3xl font-light toggle-icon">+</span>
+                    </div>
+                    <h3 class="text-xl font-bold my-2">Inclusión Laboral</h3>
+                    <p class="text-gray-600">Generamos empleo digno para madres cabeza de hogar y adultos mayores en la recolección y clasificación.</p>
+                    <div id="impacto-laboral" class="toggled-info-content hidden">
+                        <p class="text-sm font-semibold text-[#004AAD] mb-1">Modelo de Inclusión:</p>
+                        <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                            <li>Salario superior al mínimo legal y seguridad social.</li>
+                            <li>Horarios flexibles para madres cabeza de hogar.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#242F40] mb-8">El Modelo de Negocio Sostenible</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-[#004AAD] mb-4">Inversión Inicial: $40.000.000 COP</h3>
+                    <p class="text-gray-600 mb-4">Una inversión estratégica donde cada peso tiene un propósito claro, priorizando la capacidad productiva y la plataforma tecnológica para el impacto.</p>
+                    <div class="chart-container" id="chart-inversion-container">
+                        <canvas id="inversionChart"></canvas>
+                    </div>
+                </div>
+                
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-[#004AAD] mb-4">Modelo de Rentabilidad Híbrido</h3>
+                    <p class="text-gray-600 mb-6">Generamos ingresos para ser auto-sostenibles y maximizar nuestra ayuda social. La rentabilidad financia el impacto.</p>
+                    
+                    <div class="space-y-6">
+                        
+                        <div>
+                            <span class="text-sm font-semibold bg-[#009FFD] text-white py-1 px-3 rounded-full">FLUJO 1: Ventas B2B</span>
+                            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg mt-2">
+                                <span class="font-medium">Constructoras y Particulares</span>
+                                <span class="text-2xl font-bold text-[#004AAD]">→</span>
+                                <span class="font-medium text-right">Margen de Ganancia<br><span class="text-xl font-bold text-green-600">25%</span></span>
+                            </div>
+                        </div>
+                        
+                        
+                        <div>
+                            <span class="text-sm font-semibold bg-[#242F40] text-white py-1 px-3 rounded-full">FLUJO 2: Donaciones B2S</span>
+                            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg mt-2">
+                                <span class="font-medium">Crowdfunding "Adopta un Ladrillo"</span>
+                                <span class="text-2xl font-bold text-[#004AAD]">→</span>
+                                <span class="font-medium text-right">Financiación Directa<br><span class="text-xl font-bold text-[#004AAD]">100% Social</span></span>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="text-center">
+                            <span class="text-2xl font-bold text-gray-500">↓</span>
+                            <div class="bg-[#004AAD] text-white p-4 rounded-lg shadow-lg">
+                                <h4 class="text-xl font-bold">SOSTENIBILIDAD E IMPACTO SOCIAL</h4>
+                                <p class="text-sm">Construcción de Viviendas y Reinversión</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#242F40] mb-8">El Reto: Procesos Sin Digitalización</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">Antes de la incorporación de TIC, el proyecto enfrentaba debilidades críticas. Selecciona un reto para ver su enfoque de solución.</p>
+            
+            
+            <div id="challenge-tabs" class="flex justify-center flex-wrap gap-3 mb-6 max-w-4xl mx-auto">
+                <button data-challenge="manual" class="challenge-tab py-2 px-4 rounded-full font-semibold border border-[#004AAD] active">Gestión Manual</button>
+                <button data-challenge="desconfianza" class="challenge-tab py-2 px-4 rounded-full font-semibold border border-[#004AAD]">Desconfianza</button>
+                <button data-challenge="alcance" class="challenge-tab py-2 px-4 rounded-full font-semibold border border-[#004AAD]">Alcance Limitado</button>
+                <button data-challenge="descoordinacion" class="challenge-tab py-2 px-4 rounded-full font-semibold border border-[#004AAD]">Descoordinación</button>
+            </div>
+            
+            
+            <div id="challenge-content-container" class="bg-white p-8 rounded-xl shadow-lg max-w-4xl mx-auto">
+                
+                <div data-content="manual" class="challenge-content">
+                    <h3 class="text-2xl font-bold text-[#004AAD] mb-3">Gestión Manual y No Confiable 📉</h3>
+                    <p class="text-gray-700 mb-4">El proceso de trazabilidad del plástico era enteramente manual, lo que generaba errores, inconsistencias y una falta de documentación clara sobre el origen del material. Esto impactaba la credibilidad con clientes B2B que exigen certificaciones de sostenibilidad rigurosas.</p>
+                    <p class="font-bold text-[#242F40]">→ Solución Enfocada: Implementación de la Trazabilidad Blockchain y QR (Solución A).</p>
+                </div>
+                
+                <div data-content="desconfianza" class="challenge-content hidden">
+                    <h3 class="text-2xl font-bold text-[#004AAD] mb-3">Falta de Transparencia y Desconfianza ❓</h3>
+                    <p class="text-gray-700 mb-4">No existía un mecanismo público y auditable para demostrar a los donantes (B2S) que su dinero se traducía directamente en ladrillos y viviendas. Esto frenaba el potencial de crecimiento del crowdfunding y la confianza de los inversionistas.</p>
+                    <p class="font-bold text-[#242F40]">→ Solución Enfocada: Desarrollo de una Plataforma Web con Reporte de Impacto (Solución B y D).</p>
+                </div>
+
+                <div data-content="alcance" class="challenge-content hidden">
+                    <h3 class="text-2xl font-bold text-[#004AAD] mb-3">Alcance de Mercado Limitado 📣</h3>
+                    <p class="text-gray-700 mb-4">La promoción se limitaba al voz a voz y ferias locales. La incapacidad de alcanzar grandes constructoras (B2B) o una base global de donantes (B2S) mantenía la producción y el impacto por debajo de su capacidad potencial.</p>
+                    <p class="font-bold text-[#242F40]">→ Solución Enfocada: E-commerce B2B y Estrategia SEO (Solución B).</p>
+                </div>
+                
+                <div data-content="descoordinacion" class="challenge-content hidden">
+                    <h3 class="text-2xl font-bold text-[#004AAD] mb-3">Descoordinación Operativa 📦</h3>
+                    <p class="text-gray-700 mb-4">La información estaba dispersa en documentos físicos y correos electrónicos. La falta de un sistema centralizado afectaba la logística de recolección y la gestión de inventarios, creando cuellos de botella y demoras operativas.</p>
+                    <p class="font-bold text-[#242F40]">→ Solución Enfocada: Migración a la Nube y Chat Corporativo (Solución C).</p>
+                </div>
+
+            </div>
+        </section>
+
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#242F40] mb-8">La Solución: Incorporación Estratégica de TIC</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">La inversión de $4M en TIC no es un gasto, es el motor que transforma nuestro producto y optimiza nuestros procesos.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                
+                <div class="kpi-card" data-toggle="solucion-trazabilidad">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-2xl font-bold text-[#004AAD]">A. Mejora de Producto: Trazabilidad Total</h3>
+                        <span class="ml-2 text-3xl font-light toggle-icon">+</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-left">Cada ladrillo vendido incluye un <span class="font-bold">Código QR</span> que, usando <span class="font-bold">tecnología Blockchain</span>, certifica el origen del plástico, el colaborador que lo clasificó y el impacto de CO2 evitado. Convertimos a cada cliente en un socio ambiental.</p>
+                    <div class="bg-gray-100 p-4 rounded text-center">
+                        <span class="text-5xl font-black text-[#004AAD]">🔗</span>
+                        <p class="text-2xl font-bold text-[#242F40] mt-2">100% TRANSPARENCIA</p>
+                    </div>
+                    <div id="solucion-trazabilidad" class="toggled-info-content hidden">
+                        <p class="text-sm font-semibold text-[#004AAD] mb-1">Buenas Prácticas TIC:</p>
+                        <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                            <li>Uso de estándar de trazabilidad y cadena de datos inmutable.</li>
+                            <li>Acceso web (navegadores) para verificación pública del impacto.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <div class="kpi-card" data-toggle="solucion-marketing">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-2xl font-bold text-[#004AAD]">B. Mejora de Proceso: Marketing y Ventas</h3>
+                        <span class="ml-2 text-3xl font-light toggle-icon">+</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-left">Lanzamos una plataforma web con E-commerce (B2B) y Crowdfunding (B2S). Usamos SEO y motores de búsqueda para captar nuevas fuentes de ingresos y donaciones.</p>
+                    <div class="chart-container" id="chart-marketing-container">
+                        <canvas id="marketingChart"></canvas>
+                    </div>
+                    <div id="solucion-marketing" class="toggled-info-content hidden">
+                        <p class="text-sm font-semibold text-[#004AAD] mb-1">Herramientas TIC Clave:</p>
+                        <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                            <li>Uso de correo electrónico para segmentación y remarketing.</li>
+                            <li>Plataforma de e-learning para tutoriales de ensamblaje.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <div class="kpi-card" data-toggle="solucion-gestion">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-2xl font-bold text-[#004AAD]">C. Mejora de Proceso: Gestión Interna</h3>
+                        <span class="ml-2 text-3xl font-light toggle-icon">+</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-left">Migramos toda la operación a la <span class="font-bold">Computación en la Nube</span> y usamos <span class="font-bold">Chat</span> corporativo. Esto garantiza la transferencia segura de archivos y la coordinación en tiempo real entre planta, ventas y recolección.</p>
+                    <div class="space-y-4 mt-6">
+                        <div class="flex items-center bg-gray-100 p-4 rounded-lg">
+                            <span class="text-4xl mr-4">☁️</span>
+                            <div>
+                                <h4 class="font-bold text-lg text-[#242F40]">Google Drive / OneDrive</h4>
+                                <p class="text-gray-700">Documentos y inventario centralizados y accesibles 24/7.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center bg-gray-100 p-4 rounded-lg">
+                            <span class="text-4xl mr-4">💬</span>
+                            <div>
+                                <h4 class="font-bold text-lg text-[#242F40]">Slack / WhatsApp Business</h4>
+                                <p class="text-gray-700">Coordinación instantánea de pedidos y logística de recolección.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="solucion-gestion" class="toggled-info-content hidden">
+                        <p class="text-sm font-semibold text-[#004AAD] mb-1">Protocolos de Uso:</p>
+                        <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                            <li>Uso obligatorio de contraseñas seguras y 2FA en la nube.</li>
+                            <li>Lineamientos para transferencia de archivos sensibles (contratos).</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                
+                <div class="kpi-card" data-toggle="solucion-crm">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-2xl font-bold text-[#004AAD]">D. Mejora de Proceso: Relación con Clientes</h3>
+                        <span class="ml-2 text-3xl font-light toggle-icon">+</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-left">Implementamos un <span class="font-bold">Software CRM</span> ligero para registrar y dar seguimiento a cada cliente B2B y donante B2S, personalizando la comunicación y fidelizando a nuestra comunidad.</p>
+                    <div class="chart-container" id="chart-crm-container">
+                        <canvas id="crmChart"></canvas>
+                    </div>
+                    <div id="solucion-crm" class="toggled-info-content hidden">
+                        <p class="text-sm font-semibold text-[#004AAD] mb-1">Beneficios del CRM:</p>
+                        <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                            <li>Seguimiento de cotizaciones para el cierre de ventas B2B.</li>
+                            <li>Envío automatizado de reportes de impacto social a donantes B2S.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <footer class="text-center my-12">
+            <h2 class="text-3xl font-bold text-center text-[#242F40] mb-8">Impacto Proyectado (Primer Año)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="kpi-card">
+                    <div class="kpi-number text-green-600">+50</div>
+                    <p class="kpi-label">Toneladas de Plástico Reciclado</p>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number text-[#004AAD]">+10</div>
+                    <p class="kpi-label">Viviendas Sociales Construidas</p>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number text-[#009FFD]">+15</div>
+                    <p class="kpi-label">Empleos Inclusivos Creados</p>
+                </div>
+            </div>
+            <p class="mt-12 text-gray-500">Informe basado en la evidencia GA1-220501046-AA4-EV01.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            
+            const palette = {
+                primary: '#004AAD',
+                secondary: '#009FFD',
+                dark: '#242F40',
+                light: '#B6B6B6',
+                accent: '#66BFFF' 
+            };
+
+            
+            function wrapText(label) {
+                if (typeof label !== 'string' || label.length <= 16) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).trim().length > 16 && currentLine.length > 0) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                if (currentLine.length > 0) {
+                    lines.push(currentLine);
+                }
+                return lines;
+            }
+
+            
+            const tooltipTitleCallback = {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    if (!item) return '';
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            };
+
+            
+            const investmentCtx = document.getElementById('inversionChart').getContext('2d');
+            const investmentLabels = [
+                'Maquinaria Industrial Básica', 
+                'Plataforma TIC', 
+                'Capital de Trabajo y Arriendo', 
+                'Legalización y Permisos', 
+                'Nómina Social (Primer mes)'
+            ];
+            new Chart(investmentCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: investmentLabels.map(wrapText),
+                    datasets: [{
+                        label: 'Distribución de Inversión',
+                        data: [62.5, 10.0, 12.5, 7.5, 7.5],
+                        backgroundColor: [
+                            palette.primary, 
+                            palette.secondary, 
+                            palette.dark, 
+                            palette.light,
+                            palette.accent
+                        ],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 10
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: tooltipTitleCallback
+                        }
+                    }
+                }
+            });
+
+            
+            const marketingCtx = document.getElementById('marketingChart').getContext('2d');
+            const marketingLabels = [
+                'Motores de Búsqueda (SEO)', 
+                'Crowdfunding (B2S)', 
+                'E-commerce (B2B)', 
+                'Redes Sociales'
+            ];
+            new Chart(marketingCtx, {
+                type: 'bar',
+                data: {
+                    labels: marketingLabels.map(wrapText),
+                    datasets: [{
+                        label: 'Fuentes de Captación Digital (%)',
+                        data: [40, 30, 20, 10],
+                        backgroundColor: [
+                            palette.primary, 
+                            palette.secondary, 
+                            palette.dark, 
+                            palette.light
+                        ],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: tooltipTitleCallback
+                        }
+                    }
+                }
+            });
+            
+            
+            const crmCtx = document.getElementById('crmChart').getContext('2d');
+            new Chart(crmCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mes 1', 'Mes 2', 'Mes 3', 'Mes 4', 'Mes 5', 'Mes 6'],
+                    datasets: [{
+                        label: 'Crecimiento de Clientes y Donantes (CRM)',
+                        data: [15, 25, 38, 55, 70, 95],
+                        fill: true,
+                        backgroundColor: 'rgba(0, 159, 253, 0.2)',
+                        borderColor: palette.secondary,
+                        tension: 0.3,
+                        pointBackgroundColor: palette.secondary
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: tooltipTitleCallback
+                        }
+                    }
+                }
+            });
+
+            
+            document.querySelectorAll('[data-toggle]').forEach(card => {
+                card.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-toggle');
+                    const targetElement = document.getElementById(targetId);
+                    
+                    
+                    let icon = this.querySelector('.toggle-icon');
+                    if (!icon) { 
+                        const header = this.querySelector('h3') || this.querySelector('.kpi-number');
+                        if (header) {
+                            icon = this.querySelector('.kpi-number .toggle-icon') || this.querySelector('.flex.justify-between .toggle-icon');
+                        }
+                    }
+
+                    if (targetElement && icon) {
+                        targetElement.classList.toggle('hidden');
+                        icon.classList.toggle('rotated');
+                        
+                        
+                        if (icon.classList.contains('rotated')) {
+                            icon.textContent = '−'; 
+                        } else {
+                            icon.textContent = '+';
+                        }
+                    }
+                });
+            });
+
+            
+            const challengeTabs = document.querySelectorAll('.challenge-tab');
+            const challengeContents = document.querySelectorAll('.challenge-content');
+
+            function switchChallenge(challengeName) {
+                
+                challengeTabs.forEach(tab => {
+                    tab.classList.remove('active');
+                    tab.classList.remove('bg-[#004AAD]', 'text-white');
+                    tab.classList.add('text-[#004AAD]', 'border', 'border-[#004AAD]', 'hover:bg-[#004AAD]', 'hover:text-white');
+                });
+
+                
+                challengeContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                
+                const activeTab = document.querySelector(`.challenge-tab[data-challenge="${challengeName}"]`);
+                const activeContent = document.querySelector(`.challenge-content[data-content="${challengeName}"]`);
+
+                if (activeTab) {
+                    activeTab.classList.add('active', 'bg-[#004AAD]', 'text-white');
+                    activeTab.classList.remove('text-[#004AAD]', 'border', 'border-[#004AAD]', 'hover:bg-[#004AAD]', 'hover:text-white');
+                }
+
+                if (activeContent) {
+                    activeContent.classList.remove('hidden');
+                }
+            }
+
+            
+            challengeTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const challengeName = this.getAttribute('data-challenge');
+                    switchChallenge(challengeName);
+                });
+            });
+
+            
+            switchChallenge('manual'); 
+
+            
+            document.querySelectorAll('.chart-container').forEach(container => {
+                container.addEventListener('mouseenter', function() {
+                    this.classList.add('shadow-xl', 'border', 'border-4', 'border-[#009FFD]');
+                });
+                container.addEventListener('mouseleave', function() {
+                    this.classList.remove('shadow-xl', 'border', 'border-4', 'border-[#009FFD]');
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
